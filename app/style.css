@@ -1,0 +1,232 @@
+:root {
+  --accent: #2f855a;
+  --accent-contrast: #ffffff;
+  --row-hover: #f6f9fb;
+  --row-selected: #eef7f0;
+  --border: #d9e2ec;
+  --text: #1f2937;
+  --muted: #6b7280;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text);
+  background: #f8fafc;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+h1 {
+  margin: 0 0 16px;
+  font-size: 22px;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.control {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.control input[type="text"],
+.control input[type="file"] {
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  min-width: 220px;
+}
+
+.control button {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border: none;
+  border-radius: 6px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+.control button:hover { filter: brightness(0.95); }
+
+.status {
+  margin: 8px 0 12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.table-wrap {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+th, td {
+  border-bottom: 1px solid var(--border);
+  padding: 8px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+th {
+  background: #f9fbfd;
+  font-weight: 600;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.product-col {
+  min-width: 320px;
+}
+
+.sticky {
+  position: sticky;
+  left: 0;
+  background: inherit;
+  z-index: 3; /* above inputs while dragging */
+}
+
+tbody tr:hover { background: var(--row-hover); }
+tbody tr.selected { background: var(--row-selected); }
+
+.price-input {
+  width: 90px;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.price-input:focus {
+  outline: none;
+  border-color: #94a3b8;
+  box-shadow: 0 0 0 3px rgba(148, 163, 184, 0.25);
+}
+
+.best {
+  background: var(--accent) !important;
+  color: var(--accent-contrast);
+  border-radius: 6px;
+}
+
+.store-header {
+  min-width: 160px;
+  white-space: nowrap;
+}
+
+.product-name-input {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+/* Product row head: drag handle + content + actions */
+.row-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.drag-handle, .store-drag-handle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #fff;
+  color: #6b7280;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none; /* better touch/Apple Pencil dragging */
+}
+.drag-handle:active, .store-drag-handle:active { cursor: grabbing; }
+.drag-handle .dots, .store-drag-handle .dots {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.row-content {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.row-name, .store-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: block;
+}
+
+.brand-line {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 2px;
+  display: block;
+}
+
+.row-actions, .store-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.action-btn, .edit-btn {
+  font-size: 12px;
+  padding: 3px 7px;
+  line-height: 1.2;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: #374151;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.action-btn:hover, .edit-btn:hover { background: #f3f4f6; }
+.action-btn:disabled { opacity: 0.5; cursor: default; }
+
+.delete-btn {
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+.delete-btn:hover { background: #fff1f2; }
+
+.inline-edit {
+  width: 100%;
+  padding: 4px 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font: inherit;
+}
+
+/* SortableJS helpers */
+.sortable-ghost { opacity: 0.6; }
+.sortable-chosen { background: #eef2ff; }
+.sortable-drag { box-shadow: 0 8px 20px rgba(0,0,0,0.12); }
+
+/* keep product sticky cell background solid */
+td.sticky.product-col { background: #fff; }

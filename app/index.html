@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Grocery Price Tracker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Grocery Price Tracker</h1>
+
+    <div class="controls">
+      <form id="addStoreForm" class="control">
+        <label>
+          Add store:
+          <input type="text" name="storeName" placeholder="e.g., Aldi" required />
+        </label>
+        <button type="submit">Add Store</button>
+      </form>
+
+      <form id="addProductForm" class="control">
+        <label>
+          Add product:
+          <input type="text" name="productName" placeholder="e.g., Eggs (12ct)" required />
+        </label>
+        <label>
+          Brand/Type (optional):
+          <input type="text" name="brandName" placeholder="e.g., Organic" />
+        </label>
+        <button type="submit">Add Product</button>
+      </form>
+
+      <form id="importCsvForm" class="control">
+        <label>
+          Import CSV:
+          <input type="file" id="csvFile" accept=".csv,text/csv" required />
+        </label>
+        <button type="submit">Import</button>
+      </form>
+
+      <div class="control">
+        <button type="button" id="exportCsvBtn">Export CSV</button>
+      </div>
+    </div>
+
+    <div id="status" class="status">Select a product row to see the best price.</div>
+
+    <div class="table-wrap">
+      <table id="priceTable">
+        <thead>
+          <tr id="headerRow">
+            <th class="sticky product-col">Product</th>
+            <!-- store headers injected here -->
+          </tr>
+        </thead>
+        <tbody id="tableBody">
+          <!-- product rows injected here -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SortableJS for drag-and-drop (mouse, touch, Apple Pencil) -->
+  <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
